@@ -1,0 +1,60 @@
+Để hoàn thiện lộ trình từ **1 đến n** dựa trên khung 7 bước bạn đã đề xuất, có thể giữ nguyên trình tự nền tảng ban đầu và **bổ sung các kiến thức chuyển tiếp từ mức cơ bản lên mức nghiên cứu chuyên sâu và hệ thống quy mô lớn** có trong tài liệu sổ tay:
+
+### 1. Python & Hệ sinh thái tính toán khoa học (Python for Data Science & DL Frameworks)
+* **Khung đề xuất**: Python, NumPy, Pandas, Matplotlib.
+* **Kiến thức bổ sung**:
+  * Thư viện trực quan hóa dữ liệu **Seaborn** kết hợp cùng NumPy và Matplotlib.
+  * Hai hệ sinh thái lập trình học sâu cốt lõi: **PyTorch / PyTorch Lightning** và **JAX + Flax** (kèm `optax`, `equinox` và kỹ thuật biên dịch JIT để tăng tốc huấn luyện).
+  * Kỹ năng **gỡ lỗi (debugging)** và chuẩn hóa cấu trúc dự án nghiên cứu trong PyTorch/JAX.
+
+### 2. Toán học cho Học máy (Mathematics for ML — Nền tảng đến Nâng cao)
+* **Khung đề xuất**: Linear Algebra, Probability, Statistics, Calculus.
+* **Kiến thức bổ sung** (cần thiết khi bước vào học sâu và mô hình sinh hiện đại):
+  * **Giải tích nâng cao & Phương trình vi phân**: Phương trình vi phân thường (ODEs), **Phương trình vi phân ngẫu nhiên (SDEs / Itô SDEs)**, chuyển động Brown (Wiener process) và kỹ thuật tích phân từng phần (integration by parts).
+  * **Lý thuyết thông tin**: **KL divergence**, **Fisher divergence** và **Mutual Information** để đo khoảng cách giữa các phân phối xác suất.
+  * **Đại số tuyến tính & Tối ưu bậc hai**: Phân rã giá trị kỳ dị (**SVD**), phân rã Tensor (**Tucker decomposition**) và ma trận **Hessian** (độ cong bậc hai).
+  * **Suy luận xác suất & Lấy mẫu**: Định lý biến đổi biến liên tục (change-of-variables) và các thuật toán **MCMC** (như Langevin dynamics, Hamiltonian Monte Carlo, Metropolis-Hastings).
+
+### 3. Học có giám sát (Supervised Learning)
+* **Khung đề xuất**: Linear Regression, Logistic Regression, Classification, Decision Trees.
+* **Kiến thức bổ sung**:
+  * Các mô hình mở rộng cho dữ liệu dạng bảng như **Ridge Regression**, **Random Forest**, **CatBoost** và cây quyết định lai.
+  * **Tabular Foundation Models (TFMs)** (như TabPFN, TabICL) cho bài toán dự đoán trên dữ liệu có cấu trúc.
+
+### 4. Học không giám sát & Học biểu diễn (Unsupervised & Representation Learning)
+* **Khung đề xuất**: K-Means, PCA, Hierarchical Clustering.
+* **Kiến thức bổ sung**:
+  * Đánh giá độ nhạy của các phương pháp giảm chiều (như t-SNE, multidimensional scaling) và nén không gian biểu diễn bằng phép chiếu ngẫu nhiên (Random Projection).
+  * **Autoencoders**: Denoising Autoencoders (DAE), Manifold-Matching Autoencoders và **Sparse Autoencoders (SAEs)** dùng ràng buộc thưa \\(L_1\\).
+  * **Học tự giám sát (Self-Supervised Learning)**: Contrastive Learning (như SimCLR) và Masked Autoencoding.
+
+### 5. Tối ưu hóa mô hình & Đánh giá (Model Optimization & Evaluation)
+* **Khung đề xuất**: Gradient Descent, Regularization, Cross-validation, Hyperparameter Tuning.
+* **Kiến thức bổ sung**:
+  * **Bộ tối ưu hiện đại**: **SGD**, **Adam** và **AdamW** (tách rời weight decay).
+  * **Kỹ thuật ổn định huấn luyện mạng sâu**: Chiến lược khởi tạo tham số (Initialization), **Learning rate warm-up**, **Cosine warm-up scheduler**, chuẩn hóa (**LayerNorm**, Pre-LayerNorm, QK normalization) và **Exponential Moving Average (EMA)** cho trọng số.
+  * **Đánh giá nâng cao**: Hiện tượng **Double Descent**, kiểm định chéo chống rò rỉ dữ liệu (leakage-free cross-validation) và **Định lượng độ bất định (Uncertainty Quantification / Conformal Prediction)**.
+
+### 6. Học sâu & Kiến trúc hiện đại (Deep Learning & Modern Architectures)
+* **Khung đề xuất**: Neural Networks, Backpropagation, CNN, RNN, Transformers.
+* **Kiến thức bổ sung**:
+  * **Kiến trúc thị giác & đồ thị**: **ResNet, DenseNet, Inception** và **Graph Neural Networks (GNNs)** (như GAT, GraphSAGE, R-GCN).
+  * **Chi tiết cơ chế Transformer**: **Scaled Dot-Product Attention**, **Multi-Head Attention**, **Positional Encoding**, **Vision Transformers (ViT)** và kiến trúc **Mixture-of-Experts (MoE)**.
+  * **Mô hình sinh (Generative Models)**: Energy-Based Models, Normalizing Flows, Autoregressive Models, và đặc biệt là **Diffusion & Score-Based Generative Models** (Score Matching, Denoising Score Matching, DDPM, Reverse-time SDE và Probability Flow ODE).
+
+### 7. Tinh chỉnh mô hình lớn & Học tăng cường (Post-Training, Fine-Tuning & RL) *(Bước mới)*
+* **Supervised Fine-Tuning (SFT)** và kiểm soát hiện tượng quên kiến thức (forgetting) khi tinh chỉnh.
+* **Parameter-Efficient Fine-Tuning (PEFT)**: **LoRA (Low-Rank Adaptation)** và các phương pháp thích ứng hạng ma trận tiết kiệm tham số.
+* **Căn chỉnh mô hình bằng Học tăng cường (RL Alignment)**: **DPO**, **PPO** (Actor-Critic) và **GRPO (Group Relative Policy Optimization)** kết hợp **RLVR (Reinforcement Learning with Verifiable Rewards)** để tối ưu năng lực suy luận toán học/logic mà không cần mạng Critic.
+
+### 8. Giải mã cơ chế & An toàn AI (Mechanistic Interpretability & AI Safety) *(Bước mới)*
+* **Mechanistic Interpretability**: Nghiên cứu hiện tượng **Superposition** và **Polysemanticity**; dùng **Sparse Autoencoders (SAEs)** để giải nén thành đặc trưng đơn nghĩa và truy vết mạch nơ-ron (circuits) qua thư viện **TransformerLens** hoặc kỹ thuật **Activation Patching**.
+* **Độ tin cậy & Bảo mật**: Tấn công đối nghịch (Adversarial attacks), kiểm chứng tính đúng đắn của mạng nơ-ron và huấn luyện bảo vệ quyền riêng tư (DP-SGD).
+
+### 9. Kỹ thuật Hệ thống ML quy mô lớn (ML Engineering & Systems at Scale) *(Mở rộng bước 7)*
+* **Khung đề xuất**: Model Deployment, FastAPI, Docker, MLOps.
+* **Kiến thức bổ sung**:
+  * **Huấn luyện phân tán (Distributed Training)**: Data Parallelism (FSDP), Pipeline Parallelism, Tensor Parallelism và **3D Parallelism**.
+  * **Tối ưu suy luận (Inference Optimization)**: **Lượng tử hóa (Quantization)**, **Pruning**, **Sparse Attention** (DisSparse, Twilight, SparDA), **Speculative Decoding** và quản lý bộ nhớ **KV cache** (như PagedAttention).
+
+**Lưu ý về phạm vi nguồn tài liệu**: Các phần nhập môn cơ bản trong khung gốc của bạn (như Pandas, các thuật toán ML cổ điển như Linear/Logistic Regression, Decision Trees, K-Means, PCA, Hierarchical Clustering, hay công cụ MLOps như FastAPI và Docker) hiện **không có tài liệu hướng dẫn chi tiết trong sổ tay**, vì sổ tay tập trung vào toán học liên tục, kiến trúc hiện đại, giải mã cơ chế và hệ thống quy mô lớn.

@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ML Roadmap 1 → n | Lộ Trình Học Máy Từ Nền Tảng Đến Nghiên Cứu & Hệ Thống Quy Mô Lớn</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <!-- Top Navigation Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-badge">1 → n</div>
+        <div>
+          <h1 class="brand-title">ML &amp; AI Systems Roadmap</h1>
+          <p class="brand-subtitle">Từ Nền Tảng Khoa Học Dữ Liệu đến Nghiên Cứu Chuyên Sâu &amp; Quy Mô Lớn</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <div class="overall-progress-pill" title="Tiến độ hoàn thành tổng thể">
+          <div class="progress-ring-wrap">
+            <svg class="progress-ring" viewBox="0 0 36 36">
+              <path class="ring-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+              <path id="ring-fill" class="ring-fill" stroke-dasharray="0, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+            </svg>
+            <span id="ring-pct">0%</span>
+          </div>
+          <div class="progress-meta">
+            <span class="progress-label">Tiến độ học tập</span>
+            <strong id="progress-count">0 / 0 mục</strong>
+          </div>
+        </div>
+
+        <button id="theme-toggle" class="icon-btn" type="button" title="Chuyển giao diện Sáng / Tối" aria-label="Chuyển giao diện">
+          <span id="theme-icon">☀️</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero & Interactive Pipeline Overview -->
+    <section class="hero-card">
+      <div class="hero-content">
+        <div class="hero-tag">Lộ trình 9 bước hoàn chỉnh • Cơ bản → SOTA Research &amp; Scale</div>
+        <h2>Lộ trình Machine Learning toàn diện từ <span class="gradient-text">1 đến n</span></h2>
+        <p class="hero-desc">
+          Giữ nguyên trình tự nền tảng khoa học dữ liệu ban đầu và bổ sung có hệ thống các kiến thức chuyển tiếp lên
+          <strong>toán học liên tục</strong>, <strong>kiến trúc hiện đại</strong>, <strong>post-training &amp; RLVR</strong>,
+          <strong>giải mã cơ chế (Mechanistic Interpretability)</strong> và <strong>hệ thống ML phân tán quy mô lớn</strong>.
+        </p>
+
+        <div class="tier-legend">
+          <span class="tier-chip tier-1"><span class="dot"></span> Tầng 1: Nền tảng &amp; Cổ điển (Bước 1–3)</span>
+          <span class="tier-chip tier-2"><span class="dot"></span> Tầng 2: Biểu diễn, Tối ưu &amp; Kiến trúc sâu (Bước 4–6)</span>
+          <span class="tier-chip tier-3"><span class="dot"></span> Tầng 3: Post-Training, An toàn &amp; Hệ thống Scale (Bước 7–9)</span>
+        </div>
+      </div>
+
+      <!-- Interactive Pipeline Graph -->
+      <div class="pipeline-strip" id="pipeline-strip" aria-label="Sơ đồ 9 bước lộ trình">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- Controls: Search + Filter + View Mode -->
+    <section class="controls-bar">
+      <div class="search-box">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.35-4.35"></path>
+        </svg>
+        <input
+          id="search-input"
+          type="search"
+          placeholder="Tìm kiếm chủ đề, thuật toán, thư viện... (vd: JAX, Itô SDE, CatBoost, SAE, GRPO, PagedAttention)"
+          autocomplete="off"
+        />
+        <span id="search-count" class="search-count"></span>
+      </div>
+
+      <div class="filter-row">
+        <div class="filter-pills" id="filter-pills">
+          <button class="pill active" data-filter="all">Tất cả (9 bước)</button>
+          <button class="pill" data-filter="core">Khung đề xuất</button>
+          <button class="pill" data-filter="advanced">Kiến thức bổ sung</button>
+          <button class="pill" data-filter="new">Bước mới (7–8)</button>
+          <button class="pill" data-filter="scale">Mở rộng (9)</button>
+          <button class="pill" data-filter="todo">Chưa hoàn thành</button>
+          <button class="pill" data-filter="done">Đã hoàn thành</button>
+        </div>
+
+        <div class="utility-actions">
+          <button id="expand-all-btn" class="btn-secondary" type="button">Mở tất cả</button>
+          <button id="collapse-all-btn" class="btn-secondary" type="button">Thu gọn</button>
+          <button id="reset-progress-btn" class="btn-ghost-danger" type="button">Đặt lại tiến độ</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Layout: Sidebar Nav + Roadmap Steps -->
+    <div class="workspace-grid">
+      <aside class="side-nav" aria-label="Điều hướng nhanh các bước">
+        <div class="side-nav-card">
+          <div class="side-nav-header">
+            <span>Mục lục 9 bước</span>
+            <span class="mono-badge" id="completed-steps-badge">0/9 xong</span>
+          </div>
+          <nav id="side-nav-list" class="side-nav-list">
+            <!-- Populated by JS -->
+          </nav>
+
+          <div class="connections-box">
+            <h4>Mạch kết nối kiến thức</h4>
+            <ul>
+              <li><strong>Bước 2 → 6:</strong> Itô SDE, KL/Fisher divergence → Diffusion &amp; Score-based Models</li>
+              <li><strong>Bước 4 → 8:</strong> Sparse Autoencoders (L₁) → Giải mã Polysemanticity &amp; Circuits</li>
+              <li><strong>Bước 5 → 9:</strong> LayerNorm, AdamW, EMA → Ổn định huấn luyện 3D Parallelism</li>
+              <li><strong>Bước 6 → 7:</strong> Transformers &amp; MoE → SFT, LoRA, DPO, GRPO + RLVR</li>
+            </ul>
+          </div>
+        </div>
+      </aside>
+
+      <div class="roadmap-stream" id="roadmap-stream">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+
+    <!-- Empty State -->
+    <div id="empty-state" class="empty-state hidden">
+      <div class="empty-icon">🔍</div>
+      <h3>Không tìm thấy nội dung phù hợp</h3>
+      <p>Thử từ khóa khác (như <code>PyTorch</code>, <code>SDE</code>, <code>TabPFN</code>, <code>LoRA</code>, <code>FSDP</code>) hoặc xóa bộ lọc.</p>
+      <button id="clear-filters-btn" class="btn-primary" type="button">Xóa bộ lọc</button>
+    </div>
+
+    <!-- Scope Note Footer Banner -->
+    <section class="scope-note">
+      <div class="scope-note-icon">📘</div>
+      <div>
+        <h4>Lưu ý về phạm vi nguồn tài liệu</h4>
+        <p>
+          Các phần nhập môn cơ bản trong khung gốc (như Pandas, các thuật toán ML cổ điển như Linear/Logistic Regression,
+          Decision Trees, K-Means, PCA, Hierarchical Clustering, hay công cụ MLOps như FastAPI và Docker) hiện đóng vai trò
+          <strong>khung nền tảng định hướng</strong>; phần trọng tâm chi tiết của lộ trình tập trung vào toán học liên tục,
+          kiến trúc hiện đại, tinh chỉnh &amp; căn chỉnh, giải mã cơ chế và hệ thống quy mô lớn.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Topic Detail Modal -->
+  <div id="detail-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-backdrop" id="modal-backdrop"></div>
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <span id="modal-badge" class="step-badge"></span>
+          <h3 id="modal-title"></h3>
+          <p id="modal-subtitle" class="modal-subtitle"></p>
+        </div>
+        <button id="modal-close" class="icon-btn" type="button" aria-label="Đóng">✕</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <p>ML Roadmap 1 → n • Lưu tiến độ tự động trên trình duyệt (localStorage)</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
